@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>MiniWeb</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2322d3ee'/><path d='M12 10l-6 6 6 6M20 10l6 6-6 6' fill='none' stroke='%23111' stroke-width='3'/></svg>">
+<link id="iconcss" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0">
+<link rel="stylesheet" href="css/style.css">
+<style id="fontfaces"></style>
+</head>
+<body>
+<!-- NAVBAR KIRI: urutan dan ikon bebas diubah. data-action menentukan fungsinya -->
+<header>
+  <div class="brand" title="MiniWeb"><span class="logo"><i class="ms">code</i></span></div>
+  <button data-action="select" title="Mode select"><i class="ms">arrow_selector_tool</i></button>
+  <button data-action="preview" title="Preview"><i class="ms">play_arrow</i></button>
+  <button data-action="panels" title="Sembunyikan panel (Tab)"><i class="ms">view_sidebar</i></button>
+  <button data-action="lines" title="Garis bantu"><i class="ms">border_clear</i></button>
+  <span></span>
+  <button data-action="undo" title="Undo"><i class="ms">undo</i></button>
+  <button data-action="duplicate" title="Duplikat"><i class="ms">content_copy</i></button>
+  <button data-action="delete" title="Hapus"><i class="ms">delete</i></button>
+  <span></span>
+  <button data-action="save" title="Simpan JSON"><i class="ms">save</i></button>
+  <button data-action="open" title="Buka HTML / JSON"><i class="ms">folder_open</i></button>
+  <button data-action="export" title="Export HTML" class="pri"><i class="ms">ios_share</i></button>
+  <span></span>
+  <button data-action="settings" title="Pengaturan"><i class="ms">settings</i></button>
+</header>
+<main>
+  <aside id="left">
+    <section><h4>Element</h4><div id="palette"></div></section>
+    <section><h4>Layers</h4><div id="layers"></div></section>
+  </aside>
+  <div id="area"><div id="wrap"><iframe id="view"></iframe></div></div>
+  <aside id="props"></aside>
+</main>
+<!-- TOOLBAR BAWAH -->
+<footer>
+  <button data-view="screen:" title="Desktop"><i class="ms">desktop_windows</i></button>
+  <button data-view="screen:max-lg" title="Tablet"><i class="ms">tablet</i></button>
+  <button data-view="screen:max-md" title="HP"><i class="ms">smartphone</i></button>
+  <span></span>
+  <button data-view="theme:" title="Terang"><i class="ms">light_mode</i></button>
+  <button data-view="theme:dark" title="Gelap"><i class="ms">dark_mode</i></button>
+  <span></span>
+  <button data-view="state:" title="Normal"><i class="ms">arrow_selector_tool</i></button>
+  <button data-view="state:hover" title="Hover"><i class="ms">touch_app</i></button>
+  <span></span>
+  <button data-action="zoomOut" title="Zoom out"><i class="ms">zoom_out</i></button>
+  <button data-action="zoomFit" title="Pas layar"><i class="ms">fit_screen</i></button>
+  <button data-action="zoomIn" title="Zoom in"><i class="ms">zoom_in</i></button>
+</footer>
+<!-- POPUP PENGATURAN: teks, urutan menu, dan isi bebas diubah -->
+<dialog id="settings">
+  <nav>
+    <button data-page="general"><i class="ms">tune</i> General</button>
+    <button data-page="shortcut"><i class="ms">keyboard</i> Shortcut</button>
+    <button data-page="folder"><i class="ms">folder</i> Folder</button>
+    <button data-page="storage"><i class="ms">database</i> Penyimpanan</button>
+    <button data-page="cdn"><i class="ms">cloud</i> Library / CDN</button>
+    <button data-page="info"><i class="ms">info</i> Informasi</button>
+  </nav>
+  <div class="pages">
+    <button class="x" data-do="close" title="Tutup"><i class="ms">close</i></button>
+
+    <section id="page-general">
+      <h2>General</h2>
+      <label>Garis bantu di kanvas <input type="checkbox" data-setting="lines"></label>
+      <label>Zoom awal kanvas
+        <select data-setting="zoom"><option value="0">Pas layar</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option></select>
+      </label>
+      <label>Tema awal website
+        <select data-setting="theme"><option value="light">Terang</option><option value="dark">Gelap</option><option value="system">Ikut OS</option></select>
+      </label>
+      <label>Tombol ganti tema di website <input type="checkbox" data-setting="themeToggle"></label>
+    </section>
+
+    <section id="page-shortcut">
+      <h2>Shortcut</h2>
+      <p>Klik tombolnya, lalu tekan kombinasi baru. Esc untuk batal.</p>
+      <div id="shortcut-list"></div>
+      <button data-do="resetKeys">Kembalikan bawaan</button>
+    </section>
+
+    <section id="page-folder">
+      <h2>Folder</h2>
+      <p>Pilih folder media supaya video dan audio tampil di kanvas (Chrome atau Edge). Hasil export tetap mencari file di folder <b>media</b>.</p>
+      <button data-do="pickFolder">Pilih folder</button>
+      <button data-do="allowFiles">Izinkan lagi</button>
+      <p id="folder-status"></p>
+    </section>
+
+    <section id="page-storage">
+      <h2>Penyimpanan</h2>
+      <p>Terpakai: <b id="storage-used">-</b></p>
+      <div id="asset-list"></div>
+      <button data-do="backup">Backup JSON</button>
+      <button data-do="clearDesign">Kosongkan desain</button>
+    </section>
+
+    <section id="page-cdn">
+      <h2>Library / CDN</h2>
+      <p>Hanya isi alamat yang kamu percaya, karena script dari alamat itu akan dijalankan.</p>
+      <label class="wide">Tailwind (browser) <input data-setting="tw"></label>
+      <label class="wide">Ikon (CSS) <input data-setting="icons"></label>
+      <button data-do="saveCdn">Simpan dan muat ulang</button>
+      <button data-do="resetCdn">Kembalikan bawaan</button>
+
+      <h2 class="sub">CDN tambahan</h2>
+      <p>Dipakai di kanvas dan hasil export, disimpan bersama desain ini.</p>
+      <div id="cdn-list"></div>
+      <div class="addrow">
+        <input id="cdn-url" placeholder="https://... .css atau .js">
+        <button data-do="addCdn"><i class="ms">add</i> Tambah</button>
+      </div>
+    </section>
+
+    <section id="page-info">
+      <h2>Informasi</h2>
+      <p><b>MiniWeb - V0.13</b></p>
+      <p>By Nexdy Experiment</p>
+    </section>
+  </div>
+</dialog>
+<script src="js/core.js"></script>
+<script src="js/props-data.js"></script>
+<script src="js/elements.js"></script>
+<script src="js/frame.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/popup.js"></script>
+<script src="js/color.js"></script>
+<script src="js/spacing-borders.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/typography.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/attributes.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/layers.js"></script>
+<script src="js/export.js"></script>
+<script src="js/import.js"></script>
+<script src="js/import-html.js"></script>
+<script src="js/shortcut.js"></script>
+<script src="js/dragdrop.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
