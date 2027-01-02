@@ -129,13 +129,17 @@ function props() {
       if (!groups.typography) typoBox(groups.typography = section('typography', NAMES.typography));
       return;
     }
-    if (g === 'sizing' && !groups.spacing) spacing(groups.spacing = section('spacing', NAMES.spacing));
+    if (g === 'sizing' && !groups.spacing) groups.spacing = htmlBox('spacing');
     if (g === 'sizing') {
       if (!groups.sizing) sizingBox(groups.sizing = section('sizing', NAMES.sizing));
       return;
     }
+    if (g === 'backgrounds') {
+      if (!groups.backgrounds) groups.backgrounds = htmlBox('backgrounds');
+      return;
+    }
     if (g === 'borders') {
-      if (!groups.borders) bordersBox(groups.borders = section('borders', NAMES.borders));
+      if (!groups.borders) groups.borders = htmlBox('borders');
       return;
     }
     if (g === 'effects') {

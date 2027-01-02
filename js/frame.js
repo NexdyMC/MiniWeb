@@ -28,6 +28,7 @@ function html(n, edit, live) {
 const frame = $('#view');
 const doc = () => frame.contentDocument;
 function paint() {
+  queuePreview();
   const d = doc();
   if (!d || !d.getElementById('css')) return;
   // daftar CDN berubah: kanvas dimuat ulang

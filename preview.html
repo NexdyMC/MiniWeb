@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview - MiniWeb</title>
+<style>
+html,body{margin:0;height:100%;background:#fff}
+iframe{display:block;width:100%;height:100%;border:0}
+#empty{display:grid;place-items:center;height:100%;padding:20px;text-align:center;font:14px Arial,sans-serif;color:#ddd;background:#141416}
+</style>
+</head>
+<body>
+<div id="empty">Buka preview lewat tombol "Preview di tab baru" di editor MiniWeb.</div>
+<iframe id="page" hidden></iframe>
+<script>
+const frame = document.getElementById('page');
+let version = '', current = null, loaded = false;
+
+// isi <head> dan <body> dipisah supaya bisa dibandingkan
+const parse = source => new DOMParser().parseFromString(source, 'text/html');
+const signature = d => d.head.innerHTML + d.documentElement.className;
+
+function show(source) {
+  document.getElementById('empty').hidden = true;
+  frame.hidden = false;
+  const next = parse(source);
+  const doc = frame.contentDocument;
+  const scripts = next.body.querySelector('script') || (current && current.body.querySelector('script'));
+  // hanya isi yang berubah: ganti body saja supaya tidak berkedip
+  if (current && loaded && !scripts && signature(current) === signature(next)) {
+    [...doc.body.attributes].forEach(a => doc.body.removeAttribute(a.name));
+    [...next.body.attributes].forEach(a => doc.body.setAttribute(a.name, a.value));
+    doc.body.innerHTML = next.body.innerHTML;
+  } else {
+    // muat ulang penuh, posisi scroll dikembalikan
+    const y = loaded ? frame.contentWindow.scrollY : 0;
+    loaded = false;
+    frame.onload = () => {
+      loaded = true;
+      frame.contentDocument.addEventListener('submit', e => e.preventDefault(), true);
+      setTimeout(() => frame.contentWindow.scrollTo(0, y), 150);
+    };
+    frame.srcdoc = source;
+  }
+  current = next;
+}
+addEventListener('message', e => {
+  if (e.source !== window.opener || e.data?.type !== 'miniweb-page') return;
+  version = e.data.version;
+  show(e.data.html);
+});
+// beri tahu editor, diulang supaya tetap tersambung setelah editor di-refresh
+const hello = () => window.opener?.postMessage({type: 'miniweb-ready', version}, '*');
+try { const last = localStorage.getItem('miniweb-preview'); if (last) show(last); } catch(e) {}
+hello();
+setInterval(hello, 1000);
+</script>
+</body>
+</html>

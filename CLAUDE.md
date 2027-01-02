@@ -30,6 +30,8 @@ Editor tampilan website (desktop dulu) mirip Figma, untuk programmer yang lebih 
 - Elemen: div, nav, h1, p, button, input, img, a, video, audio.
 - Video/audio: tag asli; file lokal ditulis `media/nama` (file ditaruh sendiri di folder `media` di sebelah hasil export); editor mengingat akses file (Chrome/Edge).
 - Export HTML, simpan/buka JSON.
+- V0.15: `preview.html` di tab terpisah, diperbarui realtime lewat `postMessage` (js/previewlink.js). `buildHTML()` dipakai export dan preview.
+- V0.14: Spacing, Backgrounds, Borders ditulis di `<template id="tpl-...">` index.html (`data-prop`, `data-value`, `data-color`, `data-matrix`, `data-off`), diikat oleh js/htmlpanel.js. Grup lain menyusul.
 - V0.13: panel mengambang, kanvas bisa digeser dan di-zoom, tinggi mengikuti isi (js/canvas.js, fungsi `size()` pindah ke sana).
 - V0.12: import HTML (+CSS) di js/import-html.js; `root.css` untuk CSS bawaan file, `n.raw` untuk atribut asli, urutan class export tetap (`CLASS_ORDER`).
 - V0.11: CDN tambahan (`root.cdn`, menu Library / CDN) dan class tambahan per elemen (`n.cls`, tab Atribut).
@@ -64,5 +66,5 @@ Format: `V<release>.<fitur>`
 - Angka release naik hanya kalau saya yang menyatakan rilis.
 - Setiap versi naik, perbarui baris versi di bawah dan sebutkan di jawaban.
 
-MiniWeb - V0.13
+MiniWeb - V0.15
 By Nexdy Experiment

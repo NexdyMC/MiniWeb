@@ -115,29 +115,3 @@ function cardBox(g, host) {
   });
   if (g === 'effects') slider(el(host, 'div', 'fx'), 'opacity', eff['effects.opacity'] ?? 100, v => setProp({'effects.opacity': v === 100 && key() === 'default' ? '' : String(v)}));
 }
-function bordersBox(host) {
-  const n = node(), own = n.style[key()] || {}, eff = effective(n);
-  const popup = (id, title, icon, options) => () => openPop(title, icon, picker(id, options));
-  const styles = opt('solid dashed dotted double none');
-  colorRow(host, 'borders.color', 'Warna border');
-  boxMatrix(host, 'bw', 'Border');
-  boxMatrix(host, 'br', 'Radius');
-  el(host, 'h5', '', 'Style');
-  row(host, 'line_style', 'Style border', choose(eff['borders.style'] || 'solid', popup('borders.style', 'Style border', 'line_style', styles), own['borders.style'] === undefined));
-  el(host, 'h5', '', 'Outline');
-  colorRow(host, 'borders.olColor', 'Warna outline');
-  const line = el(host, 'div', 'trio');
-  const field = (id, title, icon, options, hint) => {
-    const cell = el(line, 'div', own[id] !== undefined ? 'set' : '');
-    btnIn(cell, ic(icon), 'Pilihan ' + title, popup(id, title, icon, options));
-    const i = el(cell, 'input');
-    i.title = title;
-    i.value = own[id] === undefined ? '' : show(own[id]);
-    i.placeholder = show(eff[id] ?? hint);
-    if (id === 'borders.olStyle') { i.readOnly = true; i.onclick = popup(id, title, icon, options); }
-    else i.onchange = () => { const v = parse(id, i.value); if (v === null) cell.classList.add('bad'); else setProp({[id]: v}); };
-  };
-  field('borders.olWidth', 'tebal outline', 'line_weight', opt('0 1 2 4 8'), 'tebal');
-  field('borders.olStyle', 'style outline', 'line_style', styles, 'style');
-  field('borders.olOffset', 'offset outline', 'open_in_full', opt('0 1 2 4 8'), 'offset');
-}

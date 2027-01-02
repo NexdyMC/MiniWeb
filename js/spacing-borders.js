@@ -72,65 +72,8 @@ function choose(label, onclick, dim) {
   b.onclick = onclick;
   return b;
 }
-function spacing(host) {
-  [['m','margin','Margin'], ['p','padding','Padding']].forEach(([t, icon, name]) => {
-    const eff = effective(node()), v = SIDES.map(d => show(sideOf(eff, t, d) ?? '–'));
-    row(host, icon, name, choose(name + '  ' + (node().off?.[t + key()] ? 'off' : v.join(' ')), () => openPop(name, icon, matrix(t)), v.every(x => x === '–')));
-  });
-}
 // ---- borders: matrix + preset
 const BMODES = {off:MODES.off, all:['select_all','All'], custom:MODES.custom};
-let picked = {};
-function boxMatrix(host, name, label) {
-  const x = BOXES[name], n = node(), k = key(), own = n.style[k] || {}, eff = effective(n);
-  const slot = name + k, id = name + n.id + k, parts = Object.keys(x.keys);
-  const val = Object.fromEntries(parts.map(p => [p, partOf(own, x, p)]));
-  const uneven = parts.some(p => val[p] !== val[parts[0]]);
-  const mode = n.off?.[slot] ? 'off' : uneven ? 'custom' : modes[id] === 'custom' ? 'custom' : 'all';
-  const target = () => mode === 'all' ? parts : x.cells[picked[name]];
-  const write = (list, v) => { const next = {...val}; list.forEach(p => next[p] = v); setProp(pack(x, next)); };
-  // nilai satu sel: kosong kalau bagiannya tidak seragam
-  const cellValue = (get, list) => list.every(p => get(p) === get(list[0])) ? get(list[0]) : undefined;
-  const input = (value, hint, fn) => {
-    const i = document.createElement('input');
-    i.value = value === undefined ? '' : show(value);
-    i.placeholder = hint;
-    i.disabled = mode === 'off';
-    i.onchange = () => { const v = parse(x.all, i.value); if (v === null) i.classList.add('bad'); else fn(v); };
-    return i;
-  };
-  el(host, 'h5', '', label);
-  const grid = el(host, 'div', 'matrix'), cells = {}, chips = {};
-  const arrows = Object.fromEntries(DIRS);
-  const mark = () => {
-    Object.entries(cells).forEach(([c, l]) => l.classList.toggle('pick', mode === 'custom' && c === picked[name]));
-    const list = target(), cur = list && cellValue(p => val[p], list);
-    Object.entries(chips).forEach(([v, b]) => { b.className = v === cur ? 'on' : ''; b.disabled = mode === 'off' || !list; });
-  };
-  ['tl','t','tr','l','c','r','bl','b','br'].forEach(c => {
-    if (c === 'c') {
-      btnIn(grid, `${ic(BMODES[mode][0])}<small>${BMODES[mode][1]}</small>`, 'Klik untuk ganti mode', () => cycleBox(name, mode, id));
-      return;
-    }
-    const list = x.cells[c];
-    if (!list) return el(grid, 'span');
-    const l = cells[c] = el(grid, 'label', '', ic(arrows[c]));
-    l.title = c;
-    const i = input(cellValue(p => val[p], list), show(cellValue(p => partOf(eff, x, p), list) ?? '–'), v => write(mode === 'all' ? parts : list, v));
-    i.onfocus = () => { picked[name] = c; mark(); };
-    l.appendChild(i);
-  });
-  const row = el(host, 'div', 'chips');
-  x.presets.forEach(v => chips[v] = btnIn(row, v, label + ' ' + v, () => {
-    const list = target();
-    write(list, cellValue(p => val[p], list) === v ? '' : v);
-  }));
-  const list = target();
-  const custom = input(list && cellValue(p => val[p], list), mode === 'custom' ? 'custom: klik kotak dulu' : 'custom', v => { const t = target(); if (t) write(t, v); });
-  custom.className = 'custom';
-  host.appendChild(custom);
-  mark();
-}
 // Disable -> All -> Custom
 function cycleBox(name, mode, id) {
   const x = BOXES[name], slot = name + key(), own = node().style[key()] || {};

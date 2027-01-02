@@ -225,6 +225,7 @@ const ELEMENT = [
     icon: 'link',
     grup: 'Teks',
     text: 'Link',
+    container: true,
     style: {
       'typography.color': 'blue-700'
     },

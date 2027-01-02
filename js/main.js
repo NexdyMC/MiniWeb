@@ -6,7 +6,7 @@ const ACTIONS = {
   lines: () => { view.lines = !view.lines; render(); },
   undo: () => undo(), duplicate: () => duplicate(), delete: () => remove(),
   save: () => saveJSON(), open: () => openJSON(), export: () => exportHTML(), settings: () => openSettings(),
-  zoomOut: () => zoom(-.1), zoomFit, panels: () => togglePanels(), zoomIn: () => zoom(.1)
+  zoomOut: () => zoom(-.1), zoomFit, panels: () => togglePanels(), popout: () => openPreview(), zoomIn: () => zoom(.1)
 };
 document.querySelectorAll('body > header button, body > footer button').forEach(b => b.onclick = () => {
   if (!b.dataset.view) return ACTIONS[b.dataset.action]?.();

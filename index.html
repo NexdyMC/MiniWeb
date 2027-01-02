@@ -14,6 +14,7 @@
   <div class="brand" title="MiniWeb"><span class="logo"><i class="ms">code</i></span></div>
   <button data-action="select" title="Mode select"><i class="ms">arrow_selector_tool</i></button>
   <button data-action="preview" title="Preview"><i class="ms">play_arrow</i></button>
+  <button data-action="popout" title="Preview di tab baru"><i class="ms">open_in_new</i></button>
   <button data-action="panels" title="Sembunyikan panel (Tab)"><i class="ms">view_sidebar</i></button>
   <button data-action="lines" title="Garis bantu"><i class="ms">border_clear</i></button>
   <span></span>
@@ -118,11 +119,109 @@
 
     <section id="page-info">
       <h2>Informasi</h2>
-      <p><b>MiniWeb - V0.13</b></p>
+      <p><b>MiniWeb - V0.15</b></p>
       <p>By Nexdy Experiment</p>
     </section>
   </div>
 </dialog>
+<!-- ===== PANEL STYLE (tahap 1). Bebas diubah =====
+     data-prop="grup.nama"  : properti yang diatur (input, atau tombol bersama data-value)
+     data-color="grup.nama" : tombol pembuka popup warna
+     data-matrix="m|p"      : popup matrix margin / padding
+     data-off=    : matikan / pulihkan border atau radius -->
+<template id="tpl-spacing">
+  <details data-group="spacing"><summary>Spacing</summary>
+    <h5>Margin <button class="mini" data-matrix="m" title="Matrix dan mode margin"><i class="ms">tune</i></button></h5>
+    <div class="cols3">
+      <label class="field" title="Margin semua sisi"><i class="ms">margin</i><input data-prop="spacing.m" placeholder="semua"></label>
+      <label class="field" title="Margin kiri kanan"><i class="ms">swap_horiz</i><input data-prop="spacing.mx" placeholder="x"></label>
+      <label class="field" title="Margin atas bawah"><i class="ms">swap_vert</i><input data-prop="spacing.my" placeholder="y"></label>
+    </div>
+    <div class="cols4">
+      <label class="field" title="Margin atas"><i class="ms">arrow_upward</i><input data-prop="spacing.mt" placeholder="–"></label>
+      <label class="field" title="Margin kanan"><i class="ms">arrow_forward</i><input data-prop="spacing.mr" placeholder="–"></label>
+      <label class="field" title="Margin bawah"><i class="ms">arrow_downward</i><input data-prop="spacing.mb" placeholder="–"></label>
+      <label class="field" title="Margin kiri"><i class="ms">arrow_back</i><input data-prop="spacing.ml" placeholder="–"></label>
+    </div>
+    <h5>Padding <button class="mini" data-matrix="p" title="Matrix dan mode padding"><i class="ms">tune</i></button></h5>
+    <div class="cols3">
+      <label class="field" title="Padding semua sisi"><i class="ms">padding</i><input data-prop="spacing.p" placeholder="semua"></label>
+      <label class="field" title="Padding kiri kanan"><i class="ms">swap_horiz</i><input data-prop="spacing.px" placeholder="x"></label>
+      <label class="field" title="Padding atas bawah"><i class="ms">swap_vert</i><input data-prop="spacing.py" placeholder="y"></label>
+    </div>
+    <div class="cols4">
+      <label class="field" title="Padding atas"><i class="ms">arrow_upward</i><input data-prop="spacing.pt" placeholder="–"></label>
+      <label class="field" title="Padding kanan"><i class="ms">arrow_forward</i><input data-prop="spacing.pr" placeholder="–"></label>
+      <label class="field" title="Padding bawah"><i class="ms">arrow_downward</i><input data-prop="spacing.pb" placeholder="–"></label>
+      <label class="field" title="Padding kiri"><i class="ms">arrow_back</i><input data-prop="spacing.pl" placeholder="–"></label>
+    </div>
+  </details>
+</template>
+
+<template id="tpl-backgrounds">
+  <details data-group="backgrounds"><summary>Backgrounds</summary>
+    <button class="field colorfield" data-color="backgrounds.color" title="Warna latar"><i></i><span>Warna latar</span></button>
+  </details>
+</template>
+
+<template id="tpl-borders">
+  <details data-group="borders"><summary>Borders</summary>
+    <button class="field colorfield" data-color="borders.color" title="Warna border"><i></i><span>Warna border</span></button>
+    <h5>Border <button class="mini" data-off="bw" title="Matikan / pulihkan border"><i class="ms">block</i></button></h5>
+    <div class="cols3">
+      <label class="field" title="Tebal semua sisi"><i class="ms">border_outer</i><input data-prop="borders.width" placeholder="semua"></label>
+    </div>
+    <div class="cols4">
+      <label class="field" title="Tebal atas"><i class="ms">arrow_upward</i><input data-prop="borders.wt" placeholder="–"></label>
+      <label class="field" title="Tebal kanan"><i class="ms">arrow_forward</i><input data-prop="borders.wr" placeholder="–"></label>
+      <label class="field" title="Tebal bawah"><i class="ms">arrow_downward</i><input data-prop="borders.wb" placeholder="–"></label>
+      <label class="field" title="Tebal kiri"><i class="ms">arrow_back</i><input data-prop="borders.wl" placeholder="–"></label>
+    </div>
+    <div class="chips">
+      <button data-prop="borders.width" data-value="1">1</button>
+      <button data-prop="borders.width" data-value="2">2</button>
+      <button data-prop="borders.width" data-value="4">4</button>
+      <button data-prop="borders.width" data-value="8">8</button>
+    </div>
+    <h5>Radius <button class="mini" data-off="br" title="Matikan / pulihkan radius"><i class="ms">block</i></button></h5>
+    <div class="cols3">
+      <label class="field" title="Radius semua sudut"><i class="ms">rounded_corner</i><input data-prop="borders.radius" placeholder="semua"></label>
+    </div>
+    <div class="cols4">
+      <label class="field" title="Radius kiri atas"><i class="ms">north_west</i><input data-prop="borders.rtl" placeholder="–"></label>
+      <label class="field" title="Radius kanan atas"><i class="ms">north_east</i><input data-prop="borders.rtr" placeholder="–"></label>
+      <label class="field" title="Radius kanan bawah"><i class="ms">south_east</i><input data-prop="borders.rbr" placeholder="–"></label>
+      <label class="field" title="Radius kiri bawah"><i class="ms">south_west</i><input data-prop="borders.rbl" placeholder="–"></label>
+    </div>
+    <div class="chips">
+      <button data-prop="borders.radius" data-value="none">none</button>
+      <button data-prop="borders.radius" data-value="xs">xs</button>
+      <button data-prop="borders.radius" data-value="sm">sm</button>
+      <button data-prop="borders.radius" data-value="md">md</button>
+      <button data-prop="borders.radius" data-value="lg">lg</button>
+      <button data-prop="borders.radius" data-value="xl">xl</button>
+      <button data-prop="borders.radius" data-value="2xl">2xl</button>
+      <button data-prop="borders.radius" data-value="3xl">3xl</button>
+      <button data-prop="borders.radius" data-value="4xl">4xl</button>
+      <button data-prop="borders.radius" data-value="full">full</button>
+    </div>
+    <h5>Style</h5>
+    <div class="chips">
+      <button data-prop="borders.style" data-value="solid">solid</button>
+      <button data-prop="borders.style" data-value="dashed">dashed</button>
+      <button data-prop="borders.style" data-value="dotted">dotted</button>
+      <button data-prop="borders.style" data-value="double">double</button>
+      <button data-prop="borders.style" data-value="none">none</button>
+    </div>
+    <h5>Outline</h5>
+    <button class="field colorfield" data-color="borders.olColor" title="Warna outline"><i></i><span>Warna outline</span></button>
+    <div class="cols3">
+      <label class="field" title="Tebal outline"><i class="ms">line_weight</i><input data-prop="borders.olWidth" placeholder="tebal"></label>
+      <label class="field" title="Style outline: solid, dashed, dotted, double"><i class="ms">line_style</i><input data-prop="borders.olStyle" placeholder="style"></label>
+      <label class="field" title="Jarak outline"><i class="ms">open_in_full</i><input data-prop="borders.olOffset" placeholder="offset"></label>
+    </div>
+  </details>
+</template>
 <script src="js/core.js"></script>
 <script src="js/props-data.js"></script>
 <script src="js/elements.js"></script>
@@ -133,11 +232,13 @@
 <script src="js/spacing-borders.js"></script>
 <script src="js/effects.js"></script>
 <script src="js/typography.js"></script>
+<script src="js/htmlpanel.js"></script>
 <script src="js/panel.js"></script>
 <script src="js/attributes.js"></script>
 <script src="js/templates.js"></script>
 <script src="js/layers.js"></script>
 <script src="js/export.js"></script>
+<script src="js/previewlink.js"></script>
 <script src="js/import.js"></script>
 <script src="js/import-html.js"></script>
 <script src="js/shortcut.js"></script>

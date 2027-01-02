@@ -1,0 +1,247 @@
+{
+  "type": "body",
+  "id": 0,
+  "next": 44,
+  "style": {
+    "default": {
+      "typography.color": "white"
+    }
+  },
+  "controls": [
+    {
+      "type": "nav",
+      "id": 32,
+      "text": "",
+      "style": {
+        "default": {
+          "layout.display": "flex",
+          "flexgrid.gap": "4",
+          "backgrounds.color": "slate-900",
+          "typography.color": "white",
+          "spacing.px": "8",
+          "spacing.py": "4",
+          "flexgrid.justify": "between"
+        }
+      },
+      "controls": [
+        {
+          "type": "div",
+          "id": 35,
+          "text": "",
+          "style": {
+            "default": {
+              "layout.display": "flex",
+              "flexgrid.items": "center",
+              "flexgrid.gap": "4"
+            }
+          },
+          "controls": [
+            {
+              "type": "div",
+              "id": 33,
+              "text": "",
+              "style": {
+                "default": {
+                  "sizing.h": "10",
+                  "backgrounds.color": "yellow-500",
+                  "backgrounds.gradient": "bg-linear-to-br",
+                  "backgrounds.from": "yellow-300",
+                  "backgrounds.to": "yellow-600",
+                  "borders.radius": "md",
+                  "sizing.w": "10"
+                }
+              },
+              "controls": [],
+              "attr": {},
+              "off": {
+                "pdefault": {
+                  "spacing.p": "4"
+                }
+              },
+              "closed": false
+            },
+            {
+              "type": "h2",
+              "id": 41,
+              "text": "MiniWebsite",
+              "style": {
+                "default": {
+                  "typography.size": "2xl",
+                  "typography.weight": "bold"
+                }
+              },
+              "controls": [],
+              "attr": {}
+            }
+          ],
+          "closed": false,
+          "off": {
+            "pdefault": {
+              "spacing.p": "4"
+            }
+          },
+          "attr": {}
+        },
+        {
+          "type": "div",
+          "id": 36,
+          "text": "",
+          "style": {
+            "default": {
+              "layout.display": "flex",
+              "flexgrid.items": "center",
+              "flexgrid.gap": "6",
+              "typography.weight": "semibold"
+            }
+          },
+          "controls": [
+            {
+              "type": "a",
+              "id": 37,
+              "text": "Beranda",
+              "style": {
+                "default": {
+                  "typography.color": "white",
+                  "typography.size": "lg",
+                  "borders.wt": "0",
+                  "borders.wr": "0",
+                  "borders.wb": "2",
+                  "borders.wl": "0",
+                  "borders.color": "transparent",
+                  "transitions.property": "all",
+                  "transitions.duration": "100",
+                  "transitions.ease": "in-out",
+                  "transitions.delay": "100"
+                },
+                "hover": {
+                  "borders.color": "red-50"
+                }
+              },
+              "controls": [],
+              "attr": {},
+              "off": {}
+            },
+            {
+              "type": "a",
+              "id": 39,
+              "text": "Tentang",
+              "style": {
+                "default": {
+                  "typography.color": "white",
+                  "typography.size": "lg",
+                  "borders.wb": "2",
+                  "borders.color": "transparent",
+                  "transitions.property": "all",
+                  "transitions.duration": "100",
+                  "transitions.ease": "in-out",
+                  "transitions.delay": "100"
+                },
+                "hover": {
+                  "borders.color": "red-50"
+                }
+              },
+              "controls": [],
+              "attr": {}
+            },
+            {
+              "type": "a",
+              "id": 40,
+              "text": "Project",
+              "style": {
+                "default": {
+                  "typography.color": "white",
+                  "typography.size": "lg",
+                  "borders.wb": "2",
+                  "borders.color": "transparent",
+                  "transitions.property": "all",
+                  "transitions.duration": "100",
+                  "transitions.ease": "in-out",
+                  "transitions.delay": "100"
+                },
+                "hover": {
+                  "borders.color": "red-50"
+                }
+              },
+              "controls": [],
+              "attr": {}
+            },
+            {
+              "type": "a",
+              "id": 38,
+              "text": "Sosial",
+              "style": {
+                "default": {
+                  "typography.color": "white",
+                  "typography.size": "lg",
+                  "borders.wb": "2",
+                  "borders.color": "transparent",
+                  "transitions.property": "all",
+                  "transitions.duration": "100",
+                  "transitions.ease": "in-out",
+                  "transitions.delay": "100"
+                },
+                "hover": {
+                  "borders.color": "red-50"
+                }
+              },
+              "controls": [],
+              "attr": {}
+            }
+          ],
+          "attr": {},
+          "closed": false,
+          "off": {
+            "pdefault": {
+              "spacing.p": "4"
+            }
+          }
+        }
+      ],
+      "attr": {},
+      "closed": false
+    },
+    {
+      "type": "main",
+      "id": 42,
+      "text": "",
+      "style": {},
+      "controls": [
+        {
+          "type": "section",
+          "id": 43,
+          "text": "",
+          "style": {
+            "default": {
+              "spacing.p": "4",
+              "sizing.h": "screen"
+            }
+          },
+          "controls": [],
+          "attr": {}
+        }
+      ],
+      "closed": false,
+      "off": {
+        "pdefault": {
+          "spacing.p": "4"
+        }
+      }
+    }
+  ],
+  "attr": {},
+  "closed": false,
+  "off": {
+    "pdefault": {
+      "spacing.p": "4"
+    }
+  },
+  "cdn": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=format_bold",
+      "type": "css",
+      "on": false
+    }
+  ],
+  "theme": "light",
+  "fonts": {}
+}

@@ -196,3 +196,18 @@ body.panning iframe,body.grabbing iframe{pointer-events:none}
 body.grabbing,body.grabbing #area{cursor:grabbing;user-select:none}
 body{user-select:none}
 input,textarea,#settings p,#settings span{user-select:text}
+/* V0.14: panel dari HTML */
+.cols3,.cols4{display:grid;gap:4px;margin-bottom:4px}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols3:has(>:only-child){grid-template-columns:1fr}
+#props .field{display:flex;align-items:center;gap:4px;height:28px;margin:0;padding:0 6px;background:#1d1d20;border:1px solid #2e2e33;border-radius:6px;color:#999}
+#props .field .ms{flex:none;font-size:14px}
+#props .field input{width:100%;min-width:0;padding:0;border:0;background:transparent;text-align:center}
+#props .field:focus-within{border-color:#22d3ee88}#props .field.set{border-color:#22d3ee}#props .field.bad{border-color:#ef4444}
+#props .colorfield{width:100%;gap:8px;margin-bottom:6px;text-align:left}
+#props h5{display:flex;align-items:center;justify-content:space-between;margin:8px 0 4px}
+#props .mini{width:22px;min-width:22px;height:20px;padding:0;background:transparent;border:0;color:#888}
+#props .mini:hover,#props .mini.on{color:#22d3ee}#props .mini .ms{font-size:15px}
+#props .chips{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px}
+#props .chips button{flex:1 0 40px;padding:4px;background:#1d1d20;border-color:#2e2e33;border-radius:6px;color:#aaa}
+#props .chips button.on{background:#1b2d3d;border-color:#22d3ee;color:#22d3ee}#props .chips button.inh{border-style:dashed;border-color:#666}

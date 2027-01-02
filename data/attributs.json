@@ -1,0 +1,18 @@
+{
+    "namespace": "attribut",
+    
+    "attribut": [
+        {
+            "name": "display",
+            "grup": "layout",
+            "namespace": "layout.display",
+            "input": "audio",
+            "value": [
+                {"name": "flex", "icon": "flex", "title": "flex", "value": "flex"},
+                {"name": "grid", "icon": "grid", "title": "grid", "value": "grid"},
+                {"name": "block", "icon": "block", "title": "block", "value": "block"},
+                {"name": "hidden", "icon": "hidden", "title": "hidden", "value": "hidden"}
+            ]
+        }
+    ]
+}
